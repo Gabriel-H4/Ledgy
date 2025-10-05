@@ -8,6 +8,11 @@
 import Foundation
 import SwiftData
 
-public struct Persona: Codable {
+@Model
+public class Persona {
     public var name: String
+    
+    public init(name: String) {
+        self.name = name
+    }
 }

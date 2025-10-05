@@ -13,7 +13,9 @@ struct LedgyApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Ledger.self,
-            LedgerItem.self
+            LedgerItem.self,
+            Persona.self,
+            Transaction.self
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 

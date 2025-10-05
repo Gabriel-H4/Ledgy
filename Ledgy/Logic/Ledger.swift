@@ -13,6 +13,7 @@ public class Ledger: Identifiable {
     public var name: String
     public var creationDate: Date
     public var items: [LedgerItem]
+    public var transactions: [Transaction]
     
     public var personasResponsible: [Persona] {
         var result: [Persona] = []
@@ -26,9 +27,14 @@ public class Ledger: Identifiable {
         return result
     }
     
+    public var initialCost: Double {
+        items.reduce(0) { $0 + $1.totalCost }
+    }
+    
     public init(name: String = "New Ledger", creationDate: Date = Date()) {
         self.name = name
         self.creationDate = creationDate
         self.items = []
+        self.transactions = []
     }
 }

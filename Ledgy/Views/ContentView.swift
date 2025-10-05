@@ -11,6 +11,9 @@ import SwiftData
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var ledgers: [Ledger]
+    
+    @State private var isShowingCreateLedgerView: Bool = false
+    @State private var isShowingCreatePersonaView: Bool = false
 
     var body: some View {
         NavigationSplitView {
@@ -22,19 +25,47 @@ struct ContentView: View {
                     NavigationLink {
                         Text("Ledger created at \(ledger.creationDate, format: Date.FormatStyle(date: .numeric, time: .standard))")
                     } label: {
-                        Text(ledger.name)
+                        Text(ledger.name.isEmpty ? "Unnamed Ledger" : ledger.name)
                     }
                 }
                 .onDelete(perform: deleteItems)
             }
+            .navigationTitle("Ledgy")
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
+                ToolbarItem(placement: .topBarTrailing) {
                     EditButton()
+                        .disabled(ledgers.isEmpty)
                 }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
+                
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        
+                        Button {
+                            isShowingCreateLedgerView = true
+                        } label: {
+                            Label("Ledger", systemImage: "book")
+                        }
+                        
+                        Button {
+                            isShowingCreatePersonaView = true
+                        } label: {
+                            Label("Persona", systemImage: "person")
+                        }
+                        
+                    } label: {
+                        Label("Create", systemImage: "plus")
                     }
+                    
+                }
+            }
+            .sheet(isPresented: $isShowingCreateLedgerView) {
+                NavigationStack {
+                    CreateLedgerView()
+                }
+            }
+            .sheet(isPresented: $isShowingCreatePersonaView) {
+                NavigationStack {
+                    CreatePersonaView()
                 }
             }
         } detail: {
