@@ -11,6 +11,7 @@ import SwiftData
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var ledgers: [Ledger]
+    @Query private var personas: [Persona]
     
     @State private var isShowingCreateLedgerView: Bool = false
     @State private var isShowingCreatePersonaView: Bool = false
@@ -18,8 +19,21 @@ struct ContentView: View {
     var body: some View {
         NavigationSplitView {
             if(ledgers.isEmpty) {
-                Text("Add a new Ledger to get started!")
+                Text("Add a new Ledger or Persona to get started!")
             }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), alignment: .center)]) {
+                ForEach(personas) { persona in
+                    Circle()
+                        .fill(Color(.systemFill))
+                        .aspectRatio(1/1, contentMode: .fit)
+                        .clipped()
+                        .padding()
+                        .overlay(content: {
+                            Text(persona.name.first?.uppercased() ?? "?")
+                        })
+                }
+            }
+            .padding()
             List {
                 ForEach(ledgers) { ledger in
                     NavigationLink {
@@ -30,7 +44,7 @@ struct ContentView: View {
                 }
                 .onDelete(perform: deleteItems)
             }
-            .navigationTitle("Ledgy")
+            .navigationTitle("APP_NAME")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     EditButton()
@@ -53,7 +67,7 @@ struct ContentView: View {
                         }
                         
                     } label: {
-                        Label("Create", systemImage: "plus")
+                        Label("BUTTON_CONFIRM_CREATE", systemImage: "plus")
                     }
                     
                 }

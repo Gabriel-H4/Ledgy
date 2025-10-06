@@ -1,5 +1,5 @@
 //
-//  Transaction.swift
+//  Payment.swift
 //  Ledgy
 //
 //  Created by Gabriel Hassebrock on 10/5/25.
@@ -9,7 +9,7 @@ import Foundation
 import SwiftData
 
 @Model
-public class Transaction {
+public class Payment {
     private(set) var personaPaying: Persona
     private(set) var personaReceiving: Persona
     private(set) var date: Date

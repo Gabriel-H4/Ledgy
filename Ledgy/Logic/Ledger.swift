@@ -13,7 +13,7 @@ public class Ledger: Identifiable {
     public var name: String
     public var creationDate: Date
     public var items: [LedgerItem]
-    public var transactions: [Transaction]
+    public var transactions: [Payment]
     
     public var personasResponsible: [Persona] {
         var result: [Persona] = []

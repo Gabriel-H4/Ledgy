@@ -22,21 +22,23 @@ struct CreatePersonaView: View {
         .navigationTitle("New Persona")
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm) {
+                ToolbarButtonConfirm(purpose: .createNew) {
                     let persona = Persona(name: name)
                     modelContext.insert(persona)
                     dismiss()
-                } label: {
-                    Label("Create", systemImage: "checkmark")
                 }
             }
             ToolbarItem(placement: .destructiveAction) {
-                Button(role: .close) {
+                ToolbarButtonDismiss {
                     dismiss()
-                } label: {
-                    Label("Dismiss", systemImage: "xmark")
                 }
             }
         }
+    }
+}
+
+#Preview {
+    NavigationStack {
+        CreatePersonaView()
     }
 }

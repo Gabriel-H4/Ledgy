@@ -15,7 +15,7 @@ struct LedgyApp: App {
             Ledger.self,
             LedgerItem.self,
             Persona.self,
-            Transaction.self
+            Payment.self
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 

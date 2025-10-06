@@ -17,35 +17,32 @@ struct CreateLedgerView: View {
     
     var body: some View {
         Form {
-            TextField("Ledger Name", text: $ledgerTitle)
-            DatePicker("Ledger Date", selection: $ledgerDate)
+            TextField("FIELD_LEDGER_NAME", text: $ledgerTitle)
+            DatePicker("FIELD_LEDGER_DATE", selection: $ledgerDate)
         }
-        .navigationTitle("New Ledger")
+        .navigationTitle("VIEW_LEDGER_CREATE_TITLE")
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm) {
+                ToolbarButtonConfirm(purpose: .createNew) {
                     let newLedger = Ledger(
-                        name: ledgerTitle,
+                        name: ledgerTitle.isEmpty ? "DEFAULT_LEDGER_NAME" : ledgerTitle,
                         creationDate: ledgerDate
                     )
                     modelContext.insert(newLedger)
                     dismiss()
-                } label: {
-                    Label("Create", systemImage: "checkmark")
                 }
             }
             ToolbarItem(placement: .destructiveAction) {
-                Button(role: .close) {
+                ToolbarButtonDismiss {
                     dismiss()
-                } label: {
-                    Label("Dismiss", systemImage: "xmark")
                 }
-
             }
         }
     }
 }
 
 #Preview {
-    CreateLedgerView()
+    NavigationStack {
+        CreateLedgerView()
+    }
 }
